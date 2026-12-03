@@ -1,0 +1,126 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ui: rgba(14, 16, 24, 0.72);
+  --fg: #f1f3f8;
+  --accent: #7c5cff;
+}
+
+html, body { width: 100%; height: 100%; overflow: hidden; background: #07080c; color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+#video { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#gl, #hands { position: fixed; inset: 0; width: 100%; height: 100%; }
+#hands { pointer-events: none; }
+
+/* ---------- Paleta ---------- */
+#palette {
+  position: fixed;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--ui);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  max-height: calc(100vh - 28px);
+}
+.group { display: grid; grid-template-columns: repeat(2, 44px); gap: 6px; }
+.sep { height: 1px; background: rgba(255, 255, 255, 0.12); }
+
+.tool {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+.tool:hover, .tool.hover { transform: scale(1.1); }
+.tool.active { border-color: #fff; }
+.tool.color::after { content: ""; width: 24px; height: 24px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.tool .ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 14px;
+  pointer-events: none;
+  background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+.tool .tip {
+  position: absolute;
+  left: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  background: #000c;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.tool:hover .tip, .tool.hover .tip { opacity: 1; }
+
+/* ---------- Estado / ayuda ---------- */
+#status {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  padding: 8px 16px;
+  font-size: 14px;
+  background: var(--ui);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+#fps, #count { opacity: 0.6; }
+
+#help {
+  position: fixed;
+  right: 14px;
+  top: 14px;
+  max-width: 330px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--ui);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+#help ul { list-style: none; margin: 6px 0; display: flex; flex-direction: column; gap: 4px; }
+#help small { opacity: 0.6; }
+#help.hidden { display: none; }
+
+/* ---------- Inicio ---------- */
+#start { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, rgba(27, 20, 64, 0.25), rgba(7, 8, 12, 0.7) 75%); z-index: 20; }
+#start.hidden { display: none; }
+.card { max-width: 480px; padding: 36px; text-align: center; background: rgba(20, 22, 34, 0.9); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; }
+.card h1 { font-size: 30px; margin-bottom: 14px; }
+.card p { line-height: 1.5; margin-bottom: 18px; opacity: 0.9; }
+.card .muted { font-size: 13px; opacity: 0.6; }
+#startBtn { padding: 14px 30px; font-size: 17px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #7c5cff, #ff5ca8); border: 0; border-radius: 12px; cursor: pointer; }
+#startBtn:disabled { opacity: 0.6; }
+#error { color: #ff8a8a; margin: 14px 0 0 !important; }
+
+@media (max-width: 800px) {
+  #help { display: none; }
+  .group { grid-template-columns: repeat(2, 36px); }
+  .tool { width: 36px; height: 36px; font-size: 16px; }
+}

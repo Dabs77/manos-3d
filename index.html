@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formas 3D con las manos</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="gl"></canvas>
+  <canvas id="hands"></canvas>
+
+  <!-- Paleta: se elige apuntando con el índice ~0.6 s (o con el ratón) -->
+  <nav id="palette">
+    <div class="group" id="shapes"></div>
+    <div class="sep"></div>
+    <div class="group" id="materials"></div>
+    <div class="sep"></div>
+    <div class="group" id="colors"></div>
+    <div class="sep"></div>
+    <div class="group">
+      <button class="tool" data-action="gravity" title="Gravedad (G)">🪂</button>
+      <button class="tool" data-action="background" title="Fondo: cámara / estudio (B)">🎥</button>
+      <button class="tool" data-action="undo" title="Deshacer (Z)">↩️</button>
+      <button class="tool" data-action="clear" title="Borrar todo (C)">🗑️</button>
+      <button class="tool" data-action="photo" title="Foto (S)">📸</button>
+    </div>
+  </nav>
+
+  <div id="status"><span id="mode">Cargando…</span><span id="count"></span><span id="fps"></span></div>
+
+  <aside id="help">
+    <b>Gestos</b>
+    <ul>
+      <li>🤏🤏 <b>Pellizca con las dos manos</b> y sepáralas → crea una figura (suelta para dejarla)</li>
+      <li>🤏 <b>Pellizca una figura</b> → agárrala, muévela y gírala con la muñeca; acércala o aléjala de la cámara</li>
+      <li>🤏🤏 <b>Pellizca la misma figura con las dos manos</b> → estírala y gírala</li>
+      <li>💨 <b>Suéltala en movimiento</b> → sale lanzada</li>
+      <li>✊ <b>Puño sobre una figura</b> → ¡explota!</li>
+      <li>☝️ <b>Apunta a la barra</b> → elige figura, material y color</li>
+    </ul>
+    <small>Teclas: 1–9 figura · M material · G gravedad · B fondo · Z deshacer · C limpiar · S foto · H ayuda</small>
+  </aside>
+
+  <div id="start">
+    <div class="card">
+      <h1>✨ Formas 3D con las manos</h1>
+      <p>Crea figuras 3D en el aire con tus manos: pellizca con las dos manos, sepáralas y suelta. Luego agárralas, gíralas, lánzalas o explótalas.</p>
+      <p class="muted">Funciona mejor con las dos manos a la vista y buena luz. Todo se procesa en tu navegador.</p>
+      <button id="startBtn">Activar cámara</button>
+      <p id="error"></p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
